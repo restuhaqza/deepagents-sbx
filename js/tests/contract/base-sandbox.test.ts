@@ -170,7 +170,9 @@ describe("CT-TR", () => {
 
     const download = await sandbox.downloadFiles([remote]);
     expect(download[0]?.error).toBeNull();
-    expect(download[0]?.content).toEqual(payload);
+    // Compare natively: vitest's deep equality on a 5 MB typed array is slow
+    // enough to hit the default timeout on macOS runners.
+    expect(Buffer.from(download[0]?.content ?? []).equals(Buffer.from(payload))).toBe(true);
   });
 
   it("CT-TR-04 readRaw returns uncoerced bytes", async () => {
