@@ -67,6 +67,10 @@
     "typescript-eslint": "^8.76.0",
     "vitest": "^4.1.12"
   },
+  "overrides": {
+    "esbuild": "0.28.2",
+    "undici": "6.29.2"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/restuhaqza/deepagents-sbx.git",
